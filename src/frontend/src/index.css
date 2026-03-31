@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1.125rem;
+
+    /* Love Website Design Tokens */
+    --cream: 0.96 0.02 60;
+    --deep-rose: 0.42 0.14 15;
+    --soft-rose: 0.76 0.1 10;
+    --blush: 0.87 0.07 10;
+    --lilac: 0.82 0.08 290;
+    --lavender: 0.75 0.12 295;
+    --heart-pink: 0.72 0.18 0;
+    --heart-purple: 0.65 0.22 300;
+    --footer-pink: 0.84 0.06 10;
+    --warm-dark: 0.25 0.04 30;
+    --peach: 0.88 0.08 50;
+    --mint: 0.87 0.07 165;
+
+    /* shadcn semantic tokens — mapped to love palette */
+    --background: 0.96 0.02 60;
+    --foreground: 0.25 0.04 30;
+    --card: 1 0 0;
+    --card-foreground: 0.25 0.04 30;
+    --popover: 1 0 0;
+    --popover-foreground: 0.25 0.04 30;
+    --primary: 0.42 0.14 15;
+    --primary-foreground: 0.96 0.02 60;
+    --secondary: 0.87 0.07 10;
+    --secondary-foreground: 0.42 0.14 15;
+    --muted: 0.93 0.03 40;
+    --muted-foreground: 0.55 0.05 20;
+    --accent: 0.82 0.08 290;
+    --accent-foreground: 0.25 0.04 30;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.05 15;
+    --input: 0.88 0.05 15;
+    --ring: 0.72 0.18 0;
+    --chart-1: 0.72 0.18 0;
+    --chart-2: 0.65 0.22 300;
+    --chart-3: 0.82 0.08 290;
+    --chart-4: 0.87 0.07 10;
+    --chart-5: 0.88 0.08 50;
+    --sidebar: 0.96 0.02 60;
+    --sidebar-foreground: 0.25 0.04 30;
+    --sidebar-primary: 0.42 0.14 15;
+    --sidebar-primary-foreground: 0.96 0.02 60;
+    --sidebar-accent: 0.82 0.08 290;
+    --sidebar-accent-foreground: 0.25 0.04 30;
+    --sidebar-border: 0.88 0.05 15;
+    --sidebar-ring: 0.72 0.18 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Nunito", sans-serif;
+  }
+}
+
+/* ─────────────────────────────────────────
+   Keyframe Animations
+───────────────────────────────────────── */
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(var(--drift, 0px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.15);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle-in-out {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--cx, 80px), var(--cy, -80px)) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px oklch(0.72 0.18 0 / 0.5))
+      drop-shadow(0 0 24px oklch(0.65 0.22 300 / 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 24px oklch(0.72 0.18 0 / 0.7))
+      drop-shadow(0 0 48px oklch(0.65 0.22 300 / 0.5));
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+
+/* ─────────────────────────────────────────
+   Utility Classes
+───────────────────────────────────────── */
+
+.font-script {
+  font-family: "Dancing Script", cursive;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease forwards;
+}
+
+/* Scroll reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.scroll-reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.scroll-reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* Reason card hover shimmer */
+.reason-card {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s
+    ease;
+  position: relative;
+  border-radius: 1.125rem;
+  overflow: hidden;
+}
+
+.reason-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    270deg,
+    oklch(0.72 0.18 0 / 0),
+    oklch(0.72 0.18 0 / 0.6),
+    oklch(0.65 0.22 300 / 0.6),
+    oklch(0.72 0.18 0 / 0)
+  );
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.reason-card:hover::before {
+  opacity: 1;
+  animation: shimmer-border 1.5s linear infinite;
+}
+
+.reason-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 20px 40px oklch(0.72 0.18 0 / 0.2), 0 8px 16px
+    oklch(0.65 0.22 300 / 0.15);
+}
+
+/* Button bounce click */
+.btn-love {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-love:active {
+  transform: scale(0.93);
+}
+
+/* Reason message fade */
+.reason-message {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.reason-message.hidden {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
+.reason-message.shown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: bounce-in 0.5s ease forwards;
+}
