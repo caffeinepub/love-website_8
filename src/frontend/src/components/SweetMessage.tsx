@@ -78,15 +78,14 @@ const SweetMessage = () => {
               className="font-bold text-xl sm:text-2xl md:text-3xl leading-relaxed italic"
               style={{ color: "oklch(0.35 0.12 15)" }}
             >
-              "In all the world, there is no heart for me like yours.
-              <br className="hidden sm:block" /> In all the world, there is no
-              love for you like mine."
+              "I could write a thousand letters and never capture how much I
+              love you, Merin. But these 42 are my beginning."
             </p>
             <footer
-              className="font-semibold text-base"
-              style={{ color: "oklch(0.55 0.1 15)" }}
+              className="font-script text-xl sm:text-2xl"
+              style={{ color: "oklch(0.55 0.14 350)" }}
             >
-              — With all my love ♥
+              — Yours, always and completely ♥
             </footer>
           </blockquote>
         </div>
@@ -109,13 +108,13 @@ const SweetMessage = () => {
                   "linear-gradient(135deg, oklch(0.93 0.07 350), oklch(0.92 0.08 290))",
               }}
             >
-              🌸
+              💌
             </div>
             <p
               className="text-center font-semibold text-sm"
               style={{ color: "oklch(0.5 0.07 20)" }}
             >
-              Every moment with you
+              Made just for Merin
             </p>
           </div>
 
@@ -155,13 +154,13 @@ const SweetMessage = () => {
                   "linear-gradient(135deg, oklch(0.92 0.08 290), oklch(0.94 0.07 220))",
               }}
             >
-              💫
+              💝
             </div>
             <p
               className="text-center font-semibold text-sm"
               style={{ color: "oklch(0.5 0.07 20)" }}
             >
-              Is my favourite memory
+              With love, every letter
             </p>
           </div>
         </div>

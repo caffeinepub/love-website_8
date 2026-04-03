@@ -3,6 +3,7 @@ import FloatingHearts from "./components/FloatingHearts";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import LoveLetters from "./components/LoveLetters";
 import ReasonCards from "./components/ReasonCards";
 import RevealReason from "./components/RevealReason";
 import SweetMessage from "./components/SweetMessage";
@@ -72,6 +73,7 @@ function App() {
       {/* Main content */}
       <main>
         <Hero />
+        <LoveLetters />
         <RevealReason />
         <ReasonCards />
         <SweetMessage />

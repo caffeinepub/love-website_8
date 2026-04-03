@@ -63,8 +63,8 @@ const Hero = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const scrollToReasons = () => {
-    document.getElementById("reasons")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToLetters = () => {
+    document.getElementById("letters")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -93,7 +93,7 @@ const Hero = () => {
           className="scroll-reveal font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight"
           style={{ color: "oklch(0.42 0.14 15)" }}
         >
-          I Love You So Much ♥
+          For You, Merin ♥
         </h1>
 
         {/* Subtitle */}
@@ -106,7 +106,7 @@ const Hero = () => {
             animationFillMode: "forwards",
           }}
         >
-          Every day with you is my favourite day
+          42 love letters written just for you
         </p>
 
         {/* Pulsing Gradient Heart */}
@@ -160,15 +160,15 @@ const Hero = () => {
         {/* CTA button */}
         <button
           type="button"
-          data-ocid="hero.cta.button"
-          onClick={scrollToReasons}
+          data-ocid="hero.primary_button"
+          onClick={scrollToLetters}
           className="btn-love px-10 py-4 rounded-full font-bold text-base text-white shadow-love-lg"
           style={{
             background:
               "linear-gradient(135deg, oklch(0.72 0.18 0), oklch(0.65 0.22 300))",
           }}
         >
-          See Why I Love You 💝
+          Read My Letters 💌
         </button>
 
         {/* Scroll indicator */}

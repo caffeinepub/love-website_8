@@ -10,46 +10,50 @@ interface ReasonCard {
 
 const CARDS: ReasonCard[] = [
   {
-    emoji: "💫",
-    title: "Your Smile",
-    description: "It lights up the entire room and every corner of my heart",
+    emoji: "🎶",
+    title: "Your Laugh",
+    description:
+      "The most contagious, joyful sound I've ever heard — it lights up every room",
     bg: "linear-gradient(135deg, oklch(0.93 0.04 350), oklch(0.96 0.03 10))",
     border: "oklch(0.87 0.07 10 / 0.5)",
   },
   {
     emoji: "🌸",
-    title: "Your Kindness",
+    title: "Your Warmth",
     description:
-      "You care so deeply for everyone — it's one of my favourite things",
+      "You make every single person around you feel loved, seen, and deeply welcome",
     bg: "linear-gradient(135deg, oklch(0.92 0.05 290), oklch(0.94 0.04 310))",
     border: "oklch(0.82 0.08 290 / 0.5)",
   },
   {
-    emoji: "🎶",
-    title: "Your Laugh",
+    emoji: "💪",
+    title: "Your Resilience",
     description:
-      "Honestly the best sound in the entire world, without question",
+      "The quiet strength you carry through everything — it inspires me every day",
     bg: "linear-gradient(135deg, oklch(0.93 0.05 50), oklch(0.95 0.04 60))",
     border: "oklch(0.88 0.08 50 / 0.5)",
   },
   {
-    emoji: "🌙",
-    title: "Your Comfort",
-    description: "I feel completely safe and at home whenever I'm with you",
+    emoji: "🌿",
+    title: "Your Gentleness",
+    description:
+      "The soft, caring way you move through the world, leaving it better behind you",
     bg: "linear-gradient(135deg, oklch(0.93 0.04 350), oklch(0.96 0.03 10))",
     border: "oklch(0.87 0.07 10 / 0.5)",
   },
   {
     emoji: "✨",
-    title: "Your Spirit",
-    description: "You make life so much more magical just by being in it",
+    title: "Your Mind",
+    description:
+      "The beautiful, curious, original way you think about absolutely everything",
     bg: "linear-gradient(135deg, oklch(0.92 0.05 290), oklch(0.94 0.04 310))",
     border: "oklch(0.82 0.08 290 / 0.5)",
   },
   {
     emoji: "💖",
-    title: "Your Love",
-    description: "The way you love makes me feel whole, every single day",
+    title: "Your Heart",
+    description:
+      "The enormous, tender heart you share so freely and so generously with others",
     bg: "linear-gradient(135deg, oklch(0.93 0.05 165), oklch(0.95 0.04 180))",
     border: "oklch(0.87 0.07 165 / 0.5)",
   },
