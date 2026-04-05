@@ -3,8 +3,8 @@ import { useState } from "react";
 
 const NAV_LINKS = [
   { label: "Home", id: "home" },
-  { label: "Reasons", id: "reasons" },
-  { label: "Messages", id: "messages" },
+  { label: "50K Reasons", id: "fifty-thousand" },
+  { label: "25 Languages", id: "languages" },
 ];
 
 const Header = () => {
@@ -37,7 +37,7 @@ const Header = () => {
 
         {/* Desktop Nav */}
         <nav
-          className="hidden md:flex items-center gap-8"
+          className="hidden md:flex items-center gap-6"
           aria-label="Main navigation"
         >
           {NAV_LINKS.map((link) => (
@@ -68,14 +68,14 @@ const Header = () => {
           <button
             type="button"
             data-ocid="nav.story.button"
-            onClick={() => scrollTo("reasons")}
+            onClick={() => scrollTo("fifty-thousand")}
             className="hidden md:block btn-love px-6 py-2 rounded-full font-bold text-sm text-white shadow-love"
             style={{
               background:
                 "linear-gradient(135deg, oklch(0.72 0.18 0), oklch(0.65 0.22 300))",
             }}
           >
-            Our Story ♥
+            50K Reasons ♥
           </button>
 
           {/* Mobile menu toggle */}
@@ -116,14 +116,14 @@ const Header = () => {
           <button
             type="button"
             data-ocid="nav.mobile.story.button"
-            onClick={() => scrollTo("reasons")}
+            onClick={() => scrollTo("fifty-thousand")}
             className="btn-love w-full py-3 rounded-full font-bold text-sm text-white shadow-love"
             style={{
               background:
                 "linear-gradient(135deg, oklch(0.72 0.18 0), oklch(0.65 0.22 300))",
             }}
           >
-            Our Story ♥
+            50K Reasons ♥
           </button>
         </nav>
       )}

@@ -1,12 +1,10 @@
 import { useEffect } from "react";
+import FiftyThousandReasons from "./components/FiftyThousandReasons";
 import FloatingHearts from "./components/FloatingHearts";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import LoveLetters from "./components/LoveLetters";
-import ReasonCards from "./components/ReasonCards";
-import RevealReason from "./components/RevealReason";
-import SweetMessage from "./components/SweetMessage";
+import TwentyFiveLanguages from "./components/TwentyFiveLanguages";
 
 function App() {
   // Sparkle cursor trail effect
@@ -73,10 +71,8 @@ function App() {
       {/* Main content */}
       <main>
         <Hero />
-        <LoveLetters />
-        <RevealReason />
-        <ReasonCards />
-        <SweetMessage />
+        <FiftyThousandReasons />
+        <TwentyFiveLanguages />
       </main>
 
       {/* Footer */}

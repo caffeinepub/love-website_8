@@ -63,8 +63,10 @@ const Hero = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const scrollToLetters = () => {
-    document.getElementById("letters")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToReasons = () => {
+    document
+      .getElementById("fifty-thousand")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -106,7 +108,7 @@ const Hero = () => {
             animationFillMode: "forwards",
           }}
         >
-          42 love letters written just for you
+          50,000 reasons why I love you, in 25 languages — all for Merin
         </p>
 
         {/* Pulsing Gradient Heart */}
@@ -161,14 +163,14 @@ const Hero = () => {
         <button
           type="button"
           data-ocid="hero.primary_button"
-          onClick={scrollToLetters}
+          onClick={scrollToReasons}
           className="btn-love px-10 py-4 rounded-full font-bold text-base text-white shadow-love-lg"
           style={{
             background:
               "linear-gradient(135deg, oklch(0.72 0.18 0), oklch(0.65 0.22 300))",
           }}
         >
-          Read My Letters 💌
+          See the Reasons 💕
         </button>
 
         {/* Scroll indicator */}

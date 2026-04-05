@@ -1,7 +1,7 @@
 const FOOTER_LINKS = [
   { label: "Home", id: "home" },
-  { label: "Reasons", id: "reasons" },
-  { label: "Messages", id: "messages" },
+  { label: "50K Reasons", id: "fifty-thousand" },
+  { label: "25 Languages", id: "languages" },
 ];
 
 const SOCIAL_BUTTONS = [

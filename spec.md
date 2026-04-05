@@ -1,35 +1,25 @@
 # Love Website
 
 ## Current State
-New project with no existing application files.
+The site currently has: Hero, FiftyThousandReasons, RevealReason, ReasonCards, SweetMessage sections. The TwentyFiveLanguages component exists in the codebase but is NOT rendered in App.tsx. The Header and Footer have nav links pointing to 'home', 'fifty-thousand', and 'messages'. Hero subtitle reads: '50,000 reasons, 25 languages, 42 love letters — all for you'
 
 ## Requested Changes (Diff)
 
 ### Add
-- Hero section with large animated pulsing heart and "I Love You So Much" headline
-- Floating hearts / confetti particle animation layered behind/over the page
-- Interactive "Reveal a reason I love you" button that cycles through love reasons one by one with a pop animation
-- "Reasons I Love You" card grid section -- each card flips or pops in on hover/click, revealing a sweet reason
-- Sparkle / glitter cursor trail effect on mouse move
-- Playful hover effects on all interactive elements (scale, glow, color shift)
-- Soft pastel romantic color palette: pinks, mauves, soft reds, lavender
-- Cute whimsical typography (script + sans-serif pairing)
-- Smooth fade/slide entrance animations for each section
-- Footer with a sweet closing message
+- TwentyFiveLanguages section back into App.tsx (it's already coded in TwentyFiveLanguages.tsx, just needs to be imported and placed in the render)
+- Add 'Languages' nav link in Header pointing to 'languages' section
 
 ### Modify
-- N/A (new project)
+- App.tsx: remove RevealReason, ReasonCards, SweetMessage from the render; add TwentyFiveLanguages after FiftyThousandReasons
+- Hero.tsx: update subtitle text to '50,000 reasons + I love you in 25 languages — all for Merin'
+- Header.tsx: update NAV_LINKS to include Languages section, remove any stale 'messages' links
+- Footer.tsx: update FOOTER_LINKS to reflect the two main sections: Reasons and Languages
 
 ### Remove
-- N/A (new project)
+- RevealReason, ReasonCards, SweetMessage components from App.tsx render (files can remain but are not used)
 
 ## Implementation Plan
-1. Set up design tokens: pastel pink/purple/red OKLCH palette, custom font pairing
-2. Build floating hearts canvas/CSS animation layer (absolute positioned, full viewport)
-3. Build hero section: big pulsing heart SVG + headline + subtext
-4. Build interactive "Reveal Reason" button with animated message pop-up cycling through 10+ love reasons
-5. Build "Reasons I Love You" section: 6-8 animated flip cards
-6. Add sparkle cursor trail using canvas overlay
-7. Add scroll-triggered entrance animations for sections
-8. Wire up all hover effects and micro-interactions
-9. Validate and build
+1. Update App.tsx: remove RevealReason/ReasonCards/SweetMessage imports and JSX; add TwentyFiveLanguages import and render it after FiftyThousandReasons
+2. Update Hero.tsx subtitle
+3. Update Header.tsx NAV_LINKS
+4. Update Footer.tsx FOOTER_LINKS

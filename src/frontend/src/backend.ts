@@ -89,10 +89,62 @@ export class ExternalBlob {
         return this;
     }
 }
+export interface LoveLetter {
+    content: string;
+}
+export interface Metadata {
+    title: string;
+    subtitle: string;
+}
 export interface backendInterface {
+    addLoveLetter(content: string): Promise<void>;
+    getLoveLetters(): Promise<Array<LoveLetter>>;
+    getMetadata(): Promise<Metadata>;
 }
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
+    async addLoveLetter(arg0: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.addLoveLetter(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.addLoveLetter(arg0);
+            return result;
+        }
+    }
+    async getLoveLetters(): Promise<Array<LoveLetter>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getLoveLetters();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getLoveLetters();
+            return result;
+        }
+    }
+    async getMetadata(): Promise<Metadata> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getMetadata();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getMetadata();
+            return result;
+        }
+    }
 }
 export interface CreateActorOptions {
     agent?: Agent;

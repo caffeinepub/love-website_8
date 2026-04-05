@@ -8,10 +8,29 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
-export const idlService = IDL.Service({});
+export const LoveLetter = IDL.Record({ 'content' : IDL.Text });
+export const Metadata = IDL.Record({
+  'title' : IDL.Text,
+  'subtitle' : IDL.Text,
+});
+
+export const idlService = IDL.Service({
+  'addLoveLetter' : IDL.Func([IDL.Text], [], []),
+  'getLoveLetters' : IDL.Func([], [IDL.Vec(LoveLetter)], ['query']),
+  'getMetadata' : IDL.Func([], [Metadata], ['query']),
+});
 
 export const idlInitArgs = [];
 
-export const idlFactory = ({ IDL }) => { return IDL.Service({}); };
+export const idlFactory = ({ IDL }) => {
+  const LoveLetter = IDL.Record({ 'content' : IDL.Text });
+  const Metadata = IDL.Record({ 'title' : IDL.Text, 'subtitle' : IDL.Text });
+  
+  return IDL.Service({
+    'addLoveLetter' : IDL.Func([IDL.Text], [], []),
+    'getLoveLetters' : IDL.Func([], [IDL.Vec(LoveLetter)], ['query']),
+    'getMetadata' : IDL.Func([], [Metadata], ['query']),
+  });
+};
 
 export const init = ({ IDL }) => { return []; };
