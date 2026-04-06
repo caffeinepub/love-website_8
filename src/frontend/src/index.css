@@ -1,132 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --radius: 1.125rem;
-
-    /* Love Website Design Tokens */
-    --cream: 0.96 0.02 60;
-    --deep-rose: 0.42 0.14 15;
-    --soft-rose: 0.76 0.1 10;
-    --blush: 0.87 0.07 10;
-    --lilac: 0.82 0.08 290;
-    --lavender: 0.75 0.12 295;
-    --heart-pink: 0.72 0.18 0;
-    --heart-purple: 0.65 0.22 300;
-    --footer-pink: 0.84 0.06 10;
-    --warm-dark: 0.25 0.04 30;
-    --peach: 0.88 0.08 50;
-    --mint: 0.87 0.07 165;
-
-    /* shadcn semantic tokens — mapped to love palette */
-    --background: 0.96 0.02 60;
-    --foreground: 0.25 0.04 30;
-    --card: 1 0 0;
-    --card-foreground: 0.25 0.04 30;
-    --popover: 1 0 0;
-    --popover-foreground: 0.25 0.04 30;
-    --primary: 0.42 0.14 15;
-    --primary-foreground: 0.96 0.02 60;
-    --secondary: 0.87 0.07 10;
-    --secondary-foreground: 0.42 0.14 15;
-    --muted: 0.93 0.03 40;
-    --muted-foreground: 0.55 0.05 20;
-    --accent: 0.82 0.08 290;
-    --accent-foreground: 0.25 0.04 30;
-    --destructive: 0.577 0.245 27.325;
-    --destructive-foreground: 0.985 0 0;
-    --border: 0.88 0.05 15;
-    --input: 0.88 0.05 15;
-    --ring: 0.72 0.18 0;
-    --chart-1: 0.72 0.18 0;
-    --chart-2: 0.65 0.22 300;
-    --chart-3: 0.82 0.08 290;
-    --chart-4: 0.87 0.07 10;
-    --chart-5: 0.88 0.08 50;
-    --sidebar: 0.96 0.02 60;
-    --sidebar-foreground: 0.25 0.04 30;
-    --sidebar-primary: 0.42 0.14 15;
-    --sidebar-primary-foreground: 0.96 0.02 60;
-    --sidebar-accent: 0.82 0.08 290;
-    --sidebar-accent-foreground: 0.25 0.04 30;
-    --sidebar-border: 0.88 0.05 15;
-    --sidebar-ring: 0.72 0.18 0;
-  }
-
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-family: "Nunito", sans-serif;
-  }
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
 }
 
-/* ─────────────────────────────────────────
-   Keyframe Animations
-───────────────────────────────────────── */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
 
-@keyframes float-heart {
+:root {
+  /* OKLCH Design Tokens */
+  --background: 97.5 0.003 270;
+  --foreground: 15 0.01 270;
+
+  --card: 99 0 0;
+  --card-foreground: 15 0.01 270;
+
+  --popover: 99 0 0;
+  --popover-foreground: 15 0.01 270;
+
+  --primary: 20 0.08 240;
+  --primary-foreground: 98 0 0;
+
+  --secondary: 75 0.08 290;
+  --secondary-foreground: 20 0.06 240;
+
+  --muted: 90 0.04 290;
+  --muted-foreground: 50 0.05 270;
+
+  --accent: 65 0.12 15;
+  --accent-foreground: 98 0 0;
+
+  --destructive: 55 0.22 27;
+  --destructive-foreground: 98 0 0;
+
+  --border: 88 0.02 270;
+  --input: 88 0.02 270;
+  --ring: 65 0.12 15;
+
+  --radius: 0.75rem;
+
+  /* Custom palette */
+  --navy: 20 0.08 240;
+  --navy-deep: 15 0.07 240;
+  --lavender-soft: 80 0.07 290;
+  --rose-gold: 68 0.14 15;
+  --plum: 35 0.1 330;
+  --lilac: 85 0.07 290;
+  --periwinkle: 65 0.1 270;
+  --blush: 82 0.09 20;
+
+  /* Chart colors */
+  --chart-1: 65 0.14 15;
+  --chart-2: 70 0.1 290;
+  --chart-3: 55 0.1 240;
+  --chart-4: 75 0.08 200;
+  --chart-5: 60 0.12 330;
+
+  /* Sidebar */
+  --sidebar: 20 0.08 240;
+  --sidebar-foreground: 90 0.02 270;
+  --sidebar-primary: 65 0.12 15;
+  --sidebar-primary-foreground: 98 0 0;
+  --sidebar-accent: 30 0.08 240;
+  --sidebar-accent-foreground: 90 0.02 270;
+  --sidebar-border: 30 0.05 240;
+  --sidebar-ring: 65 0.12 15;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background-color: oklch(97.5% 0.003 270);
+  color: oklch(15% 0.01 270);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Floating Hearts */
+@keyframes float-heart-up {
   0% {
-    transform: translateY(0) translateX(0) rotate(0deg);
+    transform: translateY(100vh) translateX(0px) rotate(0deg);
     opacity: 0;
   }
-  8% {
-    opacity: 0.65;
+  10% {
+    opacity: 0.7;
   }
-  88% {
-    opacity: 0.45;
-  }
-  100% {
-    transform: translateY(-120vh) translateX(var(--drift, 0px)) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes heartbeat {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  14% {
-    transform: scale(1.15);
-  }
-  28% {
-    transform: scale(1);
-  }
-  42% {
-    transform: scale(1.08);
-  }
-  56% {
-    transform: scale(1);
-  }
-}
-
-@keyframes sparkle-in-out {
-  0% {
-    transform: scale(0) rotate(0deg);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.2) rotate(180deg);
-    opacity: 1;
+  90% {
+    opacity: 0.4;
   }
   100% {
-    transform: scale(0) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes confetti-fly {
-  0% {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--cx, 80px), var(--cy, -80px)) scale(0);
+    transform: translateY(-10vh) translateX(var(--drift))
+      rotate(var(--rotation));
     opacity: 0;
   }
 }
@@ -134,7 +125,7 @@
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -142,183 +133,159 @@
   }
 }
 
-@keyframes bounce-in {
-  0% {
-    transform: scale(0.8);
+@keyframes fade-in {
+  from {
     opacity: 0;
   }
-  60% {
-    transform: scale(1.05);
+  to {
     opacity: 1;
   }
-  80% {
-    transform: scale(0.97);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
   }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes sparkle-in-out {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) translateY(-20px);
+  }
+}
+
+@keyframes pulse-gentle {
+  0%,
   100% {
     transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes shimmer-border {
-  0% {
-    background-position: 0% 50%;
   }
   50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+    transform: scale(1.05);
   }
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 12px oklch(0.72 0.18 0 / 0.5))
-      drop-shadow(0 0 24px oklch(0.65 0.22 300 / 0.3));
+@keyframes card-hover {
+  to {
+    transform: translateY(-4px);
   }
-  50% {
-    filter: drop-shadow(0 0 24px oklch(0.72 0.18 0 / 0.7))
-      drop-shadow(0 0 48px oklch(0.65 0.22 300 / 0.5));
-  }
-}
-
-@keyframes float-gentle {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(2deg);
-  }
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 0.5;
-    transform: scale(1.1);
-  }
-}
-
-/* ─────────────────────────────────────────
-   Utility Classes
-───────────────────────────────────────── */
-
-.font-script {
-  font-family: "Dancing Script", cursive;
-}
-
-.animate-heartbeat {
-  animation: heartbeat 1.5s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2.5s ease-in-out infinite;
-}
-
-.animate-float-gentle {
-  animation: float-gentle 4s ease-in-out infinite;
-}
-
-.animate-bounce-in {
-  animation: bounce-in 0.5s ease forwards;
 }
 
 .animate-fade-in-up {
   animation: fade-in-up 0.6s ease forwards;
 }
 
-/* Scroll reveal */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+.animate-fade-in {
+  animation: fade-in 0.5s ease forwards;
 }
 
-.scroll-reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.scroll-reveal-delay-1 {
-  transition-delay: 0.1s;
-}
-.scroll-reveal-delay-2 {
-  transition-delay: 0.2s;
-}
-.scroll-reveal-delay-3 {
-  transition-delay: 0.3s;
-}
-
-/* Reason card hover shimmer */
-.reason-card {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s
-    ease;
-  position: relative;
-  border-radius: 1.125rem;
-  overflow: hidden;
-}
-
-.reason-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
+.shimmer-text {
   background: linear-gradient(
-    270deg,
-    oklch(0.72 0.18 0 / 0),
-    oklch(0.72 0.18 0 / 0.6),
-    oklch(0.65 0.22 300 / 0.6),
-    oklch(0.72 0.18 0 / 0)
+    90deg,
+    oklch(68% 0.14 15) 0%,
+    oklch(82% 0.09 20) 30%,
+    oklch(70% 0.1 345) 50%,
+    oklch(82% 0.09 20) 70%,
+    oklch(68% 0.14 15) 100%
   );
-  background-size: 300% 300%;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.heart-float {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  font-size: var(--size, 16px);
+  animation: float-heart-up var(--duration, 8s) linear var(--delay, 0s) infinite;
+  left: var(--left, 50%);
+  bottom: -50px;
+  --drift: 0px;
+  --rotation: 180deg;
   opacity: 0;
-  transition: opacity 0.3s ease;
 }
 
-.reason-card:hover::before {
-  opacity: 1;
-  animation: shimmer-border 1.5s linear infinite;
+/* Card lift on hover */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px oklch(20% 0.08 240 / 0.18), 0 2px 8px
+    oklch(65% 0.12 15 / 0.12);
 }
 
-.reason-card:hover {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 20px 40px oklch(0.72 0.18 0 / 0.2), 0 8px 16px
-    oklch(0.65 0.22 300 / 0.15);
+/* Dark navy surfaces */
+.bg-navy {
+  background-color: oklch(20% 0.08 240);
+}
+.bg-navy-deep {
+  background-color: oklch(16% 0.07 240);
 }
 
-/* Button bounce click */
-.btn-love {
-  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.2s ease, box-shadow 0.2s ease;
+/* Spotify-style scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(93% 0.02 270);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(75% 0.06 290);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(65% 0.1 15);
 }
 
-.btn-love:active {
-  transform: scale(0.93);
+/* Language card variants */
+.lang-card-dark {
+  background: linear-gradient(
+    135deg,
+    oklch(20% 0.08 240) 0%,
+    oklch(25% 0.1 260) 100%
+  );
+  color: white;
 }
-
-/* Reason message fade */
-.reason-message {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+.lang-card-lavender {
+  background: linear-gradient(
+    135deg,
+    oklch(88% 0.06 290) 0%,
+    oklch(83% 0.08 280) 100%
+  );
+  color: oklch(20% 0.08 240);
 }
-
-.reason-message.hidden {
-  opacity: 0;
-  transform: translateY(10px) scale(0.97);
+.lang-card-blush {
+  background: linear-gradient(
+    135deg,
+    oklch(90% 0.07 20) 0%,
+    oklch(85% 0.09 10) 100%
+  );
+  color: oklch(20% 0.08 240);
 }
-
-.reason-message.shown {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  animation: bounce-in 0.5s ease forwards;
+.lang-card-plum {
+  background: linear-gradient(
+    135deg,
+    oklch(30% 0.1 330) 0%,
+    oklch(25% 0.09 320) 100%
+  );
+  color: white;
+}
+.lang-card-periwinkle {
+  background: linear-gradient(
+    135deg,
+    oklch(80% 0.09 280) 0%,
+    oklch(75% 0.11 270) 100%
+  );
+  color: oklch(20% 0.08 240);
 }

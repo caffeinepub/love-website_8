@@ -16,24 +16,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        script: ["Dancing Script", "cursive"],
-        sans: ["Nunito", "sans-serif"],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['DM Sans', 'system-ui', 'sans-serif'],
       },
       colors: {
-        /* Love palette custom tokens */
-        cream: "oklch(var(--cream) / <alpha-value>)",
-        "deep-rose": "oklch(var(--deep-rose) / <alpha-value>)",
-        "soft-rose": "oklch(var(--soft-rose) / <alpha-value>)",
-        blush: "oklch(var(--blush) / <alpha-value>)",
-        lilac: "oklch(var(--lilac) / <alpha-value>)",
-        lavender: "oklch(var(--lavender) / <alpha-value>)",
-        "heart-pink": "oklch(var(--heart-pink) / <alpha-value>)",
-        "heart-purple": "oklch(var(--heart-purple) / <alpha-value>)",
-        "footer-pink": "oklch(var(--footer-pink) / <alpha-value>)",
-        peach: "oklch(var(--peach) / <alpha-value>)",
-        mint: "oklch(var(--mint) / <alpha-value>)",
-        "warm-dark": "oklch(var(--warm-dark) / <alpha-value>)",
-        /* shadcn semantic tokens */
         border: "oklch(var(--border))",
         input: "oklch(var(--input))",
         ring: "oklch(var(--ring) / <alpha-value>)",
@@ -84,6 +70,14 @@ export default {
           border: "oklch(var(--sidebar-border))",
           ring: "oklch(var(--sidebar-ring))",
         },
+        navy: "oklch(var(--navy) / <alpha-value>)",
+        "navy-deep": "oklch(var(--navy-deep) / <alpha-value>)",
+        "lavender-soft": "oklch(var(--lavender-soft) / <alpha-value>)",
+        "rose-gold": "oklch(var(--rose-gold) / <alpha-value>)",
+        plum: "oklch(var(--plum) / <alpha-value>)",
+        lilac: "oklch(var(--lilac) / <alpha-value>)",
+        periwinkle: "oklch(var(--periwinkle) / <alpha-value>)",
+        blush: "oklch(var(--blush) / <alpha-value>)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -91,12 +85,13 @@ export default {
         sm: "calc(var(--radius) - 8px)",
         "2xl": "1.25rem",
         "3xl": "1.75rem",
+        "4xl": "2.5rem",
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgba(0,0,0,0.05)",
-        love: "0 8px 32px oklch(0.72 0.18 0 / 0.2)",
-        "love-lg": "0 16px 56px oklch(0.65 0.22 300 / 0.3)",
-        soft: "0 4px 20px oklch(0.25 0.04 30 / 0.08)",
+        card: "0 4px 24px oklch(20% 0.08 240 / 0.10), 0 1px 4px oklch(20% 0.08 240 / 0.06)",
+        "card-hover": "0 12px 40px oklch(20% 0.08 240 / 0.18), 0 2px 8px oklch(65% 0.12 15 / 0.12)",
+        love: "0 8px 32px oklch(65% 0.12 15 / 0.20)",
       },
       keyframes: {
         "accordion-down": {
